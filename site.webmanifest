@@ -1,0 +1,23 @@
+{
+  "name": "Brian Lang | Technical Software Architect",
+  "short_name": "Brian Lang",
+  "description": "Technical Software Architect specializing in Financial Services / Insurance, Large Scale System Transformations, and Enterprise Integrations.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "assets/brian-avatar.jpg",
+      "sizes": "460x460",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
