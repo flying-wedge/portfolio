@@ -1,0 +1,46 @@
+# Brian Lang
+
+> Brian Lang is a Technical Software Architect based in the Kansas City area, specializing in financial services and insurance systems, large-scale system transformations, enterprise integrations, and resilient multi-region cloud platforms.
+
+## About
+
+Brian Lang is a Technical Software Architect with a proven record of leading complex systems design, optimizing query latency, and delivering 99.99% availability SLAs across high-throughput platforms. He works remotely and is available for advisory engagements.
+
+- Location: Kansas City area, Missouri, United States (Central Time, UTC-6)
+- Availability: Remote and advisory engagements
+- Current role: Staff Technical Architect at Apex Cloud Systems (2023–present)
+- Education: B.S. in Computer Science, University of California, Berkeley (Magna Cum Laude)
+- Certifications: AWS Certified Solutions Architect – Professional (SAP-C02), Certified Kubernetes Administrator (CKA)
+
+## Expertise
+
+- Financial services and insurance system architecture
+- Large-scale system transformations and enterprise integrations
+- Event-driven architecture and Apache Kafka event fabrics
+- Multi-region cloud platforms on AWS and Google Cloud
+- Kubernetes, Docker, Terraform, and Envoy service mesh
+- Go, TypeScript, Python, Rust, and SQL
+- Distributed caching with Redis and relational data with PostgreSQL
+- High-availability design, fault-domain isolation, and 99.99% uptime SLAs
+
+## Experience
+
+- **Apex Cloud Systems — Staff Technical Architect (2023–present):** Designed a multi-region streaming platform processing 15M+ operations daily with a 99.99% uptime guarantee; architected cross-cloud consensus and automated failover; reduced infrastructure and egress costs by 30%.
+- **DataSphere Analytics — Principal Systems Architect (2020–2023):** Built a telemetry and real-time analytical query federation engine serving 12,000+ enterprise users; engineered a Redis caching layer that reduced p99 analytical queries by 45%.
+- **Vanguard Tech Labs — Senior Software Engineer (2018–2020):** Engineered Go and Python microservices, integrated Kafka consumers, and established automated integration test suites.
+
+## Contact
+
+- Email: brian.lang@robustcomputing.com
+- Phone: +1 (785) 550-3966
+- LinkedIn: https://www.linkedin.com/in/brian-lang-4b99282/
+- GitHub: https://github.com/flying-wedge
+- Telegram: https://t.me/flyingwedge72
+- WhatsApp: https://wa.me/flyingwedge05
+
+## Links
+
+- Portfolio: https://flying-wedge.github.io/portfolio/
+- Résumé: https://flying-wedge.github.io/portfolio/assets/resume.html
+- Résumé PDF: https://flying-wedge.github.io/portfolio/assets/Brian_Lang_Resume.pdf
+- Contact card (vCard): https://flying-wedge.github.io/portfolio/assets/Brian_Lang.vcf

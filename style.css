@@ -451,6 +451,7 @@ body.no-aurora {
   font-size: 12px;
   font-weight: 600;
   color: var(--ios-blue);
+  text-decoration: none;
 }
 
 .hero-summary {
@@ -1012,6 +1013,8 @@ body.no-aurora {
   padding: 26px 22px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   font-family: var(--font-ios);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .cv-header {
@@ -1046,6 +1049,7 @@ body.no-aurora {
 .cv-meta a {
   color: #0056B3;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .cv-section {
@@ -1083,9 +1087,16 @@ body.no-aurora {
 
 .cv-job-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 2px 12px;
   font-size: 12.5px;
   margin-bottom: 4px;
+}
+
+.cv-job-header strong {
+  min-width: 0;
+  flex: 1 1 200px;
 }
 
 .cv-date {
@@ -1726,6 +1737,10 @@ body.light-mode .dock-gmail {
    20. PRINT MEDIA STYLES
    -------------------------------------------------------------------------- */
 @media print {
+  @page {
+    size: Letter;
+    margin: 0.5in;
+  }
   body {
     background: #FFFFFF !important;
     color: #000000 !important;
@@ -1736,18 +1751,121 @@ body.light-mode .dock-gmail {
   .ios-springboard,
   .sheet-navbar,
   .sheet-action-cta,
-  .spotlight-overlay {
+  .spotlight-overlay,
+  .noscript-banner {
     display: none !important;
+  }
+  body.ios-root,
+  .iphone-chassis {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    background: #FFFFFF !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
   }
   .app-sheets-viewport,
   #app-resume {
     position: static !important;
     display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
     transform: none !important;
     background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .ios-sheet:not(#app-resume) {
+    display: none !important;
+  }
+  #app-resume .sheet-content {
+    display: block !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
   .cv-card {
     box-shadow: none !important;
     padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. ACCESSIBILITY, TEXT SELECTION & NO-JS FALLBACK
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Visible keyboard focus for interactive controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ios-blue);
+  outline-offset: 3px;
+}
+
+/* Programmatically focused dialogs should not show a full-screen ring */
+.ios-sheet:focus,
+.ios-sheet:focus-visible {
+  outline: none;
+}
+
+/* Let people copy emails, phone numbers, and resume text */
+.sheet-content,
+.sheet-content *,
+.spotlight-card,
+.spotlight-card *,
+.hero-summary {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Visible, crawlable contact fallback when JavaScript is unavailable */
+.noscript-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99999;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #111116;
+  color: #F5F5F7;
+  font: 14px/1.5 var(--font-ios);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.noscript-banner p + p {
+  margin-top: 6px;
+}
+
+.noscript-banner a {
+  color: #64D2FF;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .noscript-banner {
+    display: none !important;
   }
 }
