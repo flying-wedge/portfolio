@@ -1,36 +1,17 @@
 {
-  "id": "/portfolio/",
   "name": "Brian Lang | Technical Software Architect",
   "short_name": "Brian Lang",
   "description": "Technical Software Architect specializing in Financial Services / Insurance, Large Scale System Transformations, and Enterprise Integrations.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "lang": "en-US",
-  "dir": "ltr",
-  "categories": ["business", "productivity", "portfolio"],
   "icons": [
     {
-      "src": "assets/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "assets/brian-avatar.jpg",
+      "sizes": "460x460",
+      "type": "image/jpeg",
       "purpose": "any"
-    },
-    {
-      "src": "assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     },
     {
       "src": "assets/favicon.svg",

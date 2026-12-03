@@ -7,109 +7,44 @@
   'use strict';
 
   // --- 1. MODAL APP SHEETS CONTROLLER ---
-  const sheets = Array.from(document.querySelectorAll('.ios-sheet'));
+  const sheets = document.querySelectorAll('.ios-sheet');
   const homeIndicator = document.getElementById('home-indicator');
-
-  // Deep-linkable routes: #terminal, #resume, #skills, #experience, #contact, #settings
-  const SHEET_ROUTES = {
-    'app-terminal': 'terminal',
-    'app-resume': 'resume',
-    'app-skills': 'skills',
-    'app-experience': 'experience',
-    'app-contact': 'contact',
-    'app-settings': 'settings'
-  };
-  const SHEET_BY_SLUG = Object.fromEntries(
-    Object.entries(SHEET_ROUTES).map(([id, slug]) => [slug, id])
-  );
-
-  let currentSheet = null;
-  let lastFocused = null;
-
-  function getSlugFromHash() {
-    return decodeURIComponent(window.location.hash.replace(/^#\/?/, '')).toLowerCase();
-  }
-
-  function setSheetState(sheet, isActive) {
-    sheet.classList.toggle('active', isActive);
-    sheet.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-    if (isActive) {
-      sheet.removeAttribute('inert');
-    } else {
-      sheet.setAttribute('inert', '');
-    }
-  }
 
   /**
    * Open an iOS modal sheet
-   * @param {string} sheetId
-   * @param {{ trigger?: Element|null, updateHistory?: boolean }} [options]
+   * @param {string} sheetId 
    */
-  function openSheet(sheetId, options) {
+  function openSheet(sheetId) {
     const target = document.getElementById(sheetId);
-    if (!target || !SHEET_ROUTES[sheetId]) return;
+    if (!target) return;
 
-    const opts = options || {};
+    // Close active sheets
+    sheets.forEach(s => {
+      if (s !== target) s.classList.remove('active');
+    });
 
-    // Keep the original springboard trigger for focus restoration.
-    if (!currentSheet) {
-      lastFocused = opts.trigger || document.activeElement;
-    }
+    target.classList.add('active');
 
-    sheets.forEach((sheet) => setSheetState(sheet, sheet === target));
-    currentSheet = target;
-
+    // Scroll sheet to top
     const content = target.querySelector('.sheet-content');
     if (content) content.scrollTop = 0;
-
-    if (opts.updateHistory !== false) {
-      const slug = SHEET_ROUTES[sheetId];
-      if (getSlugFromHash() !== slug) {
-        window.history.pushState({ sheet: sheetId }, '', '#' + slug);
-      }
-    }
-
-    // Move focus into the dialog without scrolling the sheet.
-    target.focus({ preventScroll: true });
   }
 
   /**
    * Dismiss all sheets back to SpringBoard
    */
   function closeAllSheets() {
-    const hadOpenSheet = currentSheet !== null;
-
-    sheets.forEach((sheet) => setSheetState(sheet, false));
-    currentSheet = null;
-
-    if (hadOpenSheet && SHEET_BY_SLUG[getSlugFromHash()]) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-
-    // Never restore focus into a sheet that is now hidden/inert.
-    if (lastFocused && lastFocused.isConnected && !lastFocused.closest('.ios-sheet')) {
-      lastFocused.focus({ preventScroll: true });
-    }
-    lastFocused = null;
-  }
-
-  function syncFromHash() {
-    const sheetId = SHEET_BY_SLUG[getSlugFromHash()];
-    if (sheetId) {
-      openSheet(sheetId, { updateHistory: false });
-    } else if (currentSheet) {
-      closeAllSheets();
-    }
+    sheets.forEach(s => s.classList.remove('active'));
   }
 
   // Bind click/tap on launchers (widgets, app grid icons, dock items)
-  document.querySelectorAll('[data-launch]').forEach((el) => {
+  document.querySelectorAll('[data-launch]').forEach(el => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
       const targetId = el.getAttribute('data-launch');
       if (targetId) {
         closeSpotlight();
-        openSheet(targetId, { trigger: el });
+        openSheet(targetId);
       }
     });
 
@@ -120,14 +55,14 @@
         const targetId = el.getAttribute('data-launch');
         if (targetId) {
           closeSpotlight();
-          openSheet(targetId, { trigger: el });
+          openSheet(targetId);
         }
       }
     });
   });
 
   // Bind "Done" dismissal buttons
-  document.querySelectorAll('[data-dismiss]').forEach((btn) => {
+  document.querySelectorAll('[data-dismiss]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       closeAllSheets();
@@ -142,34 +77,6 @@
     });
   }
 
-  // Keep Tab inside the active sheet
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Tab' || !currentSheet) return;
-
-    const focusable = Array.from(
-      currentSheet.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter((el) => el.offsetParent !== null);
-
-    if (focusable.length === 0) {
-      e.preventDefault();
-      currentSheet.focus({ preventScroll: true });
-      return;
-    }
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === currentSheet)) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
-
   // ESC key dismisses active sheet or spotlight
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -178,28 +85,18 @@
     }
   });
 
-  // Browser back/forward and direct #sheet links
-  window.addEventListener('popstate', syncFromHash);
-  window.addEventListener('hashchange', syncFromHash);
-
   // --- 2. DYNAMIC ISLAND CONTROLLER ---
   const dynamicIsland = document.getElementById('dynamic-island');
   let islandTimer = null;
 
   if (dynamicIsland) {
-    function setIslandExpanded(expanded) {
-      dynamicIsland.classList.toggle('expanded', expanded);
-      dynamicIsland.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    }
-
     function toggleIsland() {
-      const isExpanded = !dynamicIsland.classList.contains('expanded');
-      setIslandExpanded(isExpanded);
+      dynamicIsland.classList.toggle('expanded');
       if (islandTimer) clearTimeout(islandTimer);
 
-      if (isExpanded) {
-        islandTimer = setTimeout(function () {
-          setIslandExpanded(false);
+      if (dynamicIsland.classList.contains('expanded')) {
+        islandTimer = setTimeout(() => {
+          dynamicIsland.classList.remove('expanded');
         }, 5000);
       }
     }
@@ -252,8 +149,6 @@
   const spotlightClose = document.getElementById('spotlight-close');
   const spotlightInput = document.getElementById('spotlight-input');
   const spotlightResults = document.getElementById('spotlight-results');
-
-  let spotlightLastFocused = null;
 
   const contactSearchItems = [
     {
@@ -321,22 +216,6 @@
       actionType: 'external'
     },
     {
-      title: 'Résumé & Career Timeline',
-      sub: 'View roles, certifications, and core capabilities',
-      target: 'app-resume',
-      icon: '📄',
-      keywords: 'resume cv curriculum vitae job career experience work history education certification',
-      actionType: 'sheet'
-    },
-    {
-      title: 'Tech Stack & Skills',
-      sub: 'Languages, platforms, and architecture specialties',
-      target: 'app-skills',
-      icon: '🧱',
-      keywords: 'skills tech stack languages go typescript python rust kafka kubernetes aws gcp architecture',
-      actionType: 'sheet'
-    },
-    {
       title: 'Location & Availability',
       sub: 'Kansas City Area (CST / UTC-6) • Remote & Advisory Open',
       target: 'app-contact',
@@ -356,24 +235,19 @@
 
   function openSpotlight() {
     if (!spotlightModal) return;
-    spotlightLastFocused = document.activeElement;
     spotlightModal.classList.add('active');
     spotlightModal.setAttribute('aria-hidden', 'false');
     if (spotlightInput) {
       spotlightInput.value = '';
       renderSpotlightResults('');
-      spotlightInput.focus();
+      setTimeout(() => spotlightInput.focus(), 50);
     }
   }
 
   function closeSpotlight() {
-    if (!spotlightModal || !spotlightModal.classList.contains('active')) return;
+    if (!spotlightModal) return;
     spotlightModal.classList.remove('active');
     spotlightModal.setAttribute('aria-hidden', 'true');
-    if (spotlightLastFocused && spotlightLastFocused.isConnected) {
-      spotlightLastFocused.focus({ preventScroll: true });
-    }
-    spotlightLastFocused = null;
   }
 
   function handleSearchItemAction(item) {
@@ -394,35 +268,15 @@
     }
   }
 
-  function normalize(str) {
-    return String(str)
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-  }
-
-  function scoreSearchItem(item, query) {
-    const title = normalize(item.title);
-    const sub = normalize(item.sub);
-    const keywords = normalize(item.keywords || '');
-    let score = 0;
-    if (title === query) score += 200;
-    else if (title.startsWith(query)) score += 100;
-    else if (title.includes(query)) score += 50;
-    if (sub.includes(query)) score += 20;
-    if (keywords.includes(query)) score += 5;
-    return score;
-  }
-
   function renderSpotlightResults(query) {
     if (!spotlightResults) return;
-    const cleanQuery = normalize(query.trim());
+    const cleanQuery = query.trim().toLowerCase();
     const filtered = cleanQuery
-      ? contactSearchItems
-          .map(item => ({ item, score: scoreSearchItem(item, cleanQuery) }))
-          .filter(entry => entry.score > 0)
-          .sort((a, b) => b.score - a.score)
-          .map(entry => entry.item)
+      ? contactSearchItems.filter(item =>
+          item.title.toLowerCase().includes(cleanQuery) ||
+          item.sub.toLowerCase().includes(cleanQuery) ||
+          (item.keywords && item.keywords.toLowerCase().includes(cleanQuery))
+        )
       : contactSearchItems;
 
     if (filtered.length === 0) {
@@ -435,12 +289,12 @@
 
     spotlightResults.innerHTML = filtered.map((item, idx) => `
       <div class="spotlight-item" data-index="${idx}" tabindex="0" role="button" aria-label="${item.title}">
-        <span style="font-size: 20px; width: 28px; text-align: center;" aria-hidden="true">${item.icon}</span>
+        <span style="font-size: 20px; width: 28px; text-align: center;">${item.icon}</span>
         <div style="flex: 1; min-width: 0;">
           <div class="spotlight-item-title">${item.title}</div>
           <div class="spotlight-item-sub">${item.sub}</div>
         </div>
-        <span style="color: rgba(235, 235, 245, 0.4); font-size: 13px; font-weight: 600;" aria-hidden="true">→</span>
+        <span style="color: rgba(235, 235, 245, 0.4); font-size: 13px; font-weight: 600;">→</span>
       </div>
     `).join('');
 
@@ -449,8 +303,7 @@
       const item = filtered[idx];
       el.addEventListener('click', () => handleSearchItemAction(item));
       el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
+        if (e.key === 'Enter') {
           handleSearchItemAction(item);
         }
       });
@@ -502,21 +355,7 @@
       const isPlain = document.body.classList.contains('no-aurora');
       toggleAurora.textContent = isPlain ? 'Off' : 'On';
       toggleAurora.classList.toggle('active', !isPlain);
-      localStorage.setItem('portfolio-aurora', isPlain ? 'off' : 'on');
     });
-
-    // Respect a previously saved preference.
-    if (localStorage.getItem('portfolio-aurora') === 'off') {
-      document.body.classList.add('no-aurora');
-      toggleAurora.textContent = 'Off';
-      toggleAurora.classList.remove('active');
-    }
-  }
-
-  // --- 7. INITIAL ROUTE ---
-  // Open a sheet when the page is loaded with a matching hash (e.g. /#resume).
-  if (SHEET_BY_SLUG[getSlugFromHash()]) {
-    syncFromHash();
   }
 
   // Expose global helpers
