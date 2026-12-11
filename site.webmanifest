@@ -4,8 +4,8 @@
   "description": "Technical Software Architect specializing in Financial Services / Insurance, Large Scale System Transformations, and Enterprise Integrations.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#1A1A1A",
+  "theme_color": "#1A1A1A",
   "icons": [
     {
       "src": "assets/brian-avatar.jpg",

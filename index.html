@@ -2,23 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Brian Lang">
-  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12161F">
   <title>Brian Lang | Technical Software Architect</title>
   <meta name="description" content="Brian Lang — Technical Software Architect specializing in Financial Services / Insurance, Large Scale System Transformations, and Enterprise Integrations.">
   <meta name="author" content="Brian Lang">
   <meta name="keywords" content="Brian Lang, Technical Software Architect, Robust Computing, Enterprise Integrations, System Transformations, Financial Services, Insurance, Cloud Architecture, Kansas City">
 
-  <!-- Favicon & Apple Touch Icons -->
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="alternate icon" type="image/jpeg" href="assets/brian-avatar.jpg">
-  <link rel="apple-touch-icon" href="assets/brian-avatar.jpg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Open Graph / iMessage / LinkedIn / WhatsApp / Telegram Preview -->
+  <!-- Open Graph / LinkedIn / WhatsApp / Telegram Preview -->
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Brian Lang | Technical Software Architect">
   <meta property="og:title" content="Brian Lang | Technical Software Architect">
@@ -67,794 +63,250 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=2.2">
+  <link rel="stylesheet" href="style.css?v=5.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body class="ios-root">
+<body class="fedora-root">
 
-  <!-- Main Device Shell (Centered iPhone 16 chassis on Desktop, Fullscreen on Mobile) -->
-  <div class="iphone-chassis">
-
-    <!-- Top Safe Area Status Bar -->
-    <header class="ios-statusbar" aria-label="Status Bar">
-      <div class="status-left">
-        <span class="status-clock" id="status-clock">9:41</span>
-      </div>
-
-      <!-- Dynamic Island -->
-      <div class="dynamic-island" id="dynamic-island" tabindex="0" role="button" aria-expanded="false" aria-label="Dynamic Island - Brian Lang">
-        <div class="island-compact">
-          <div class="island-pill-active">
-            <span class="island-pulse"></span>
-            <span class="island-label">Brian Lang</span>
-          </div>
-          <div class="island-sensor"></div>
-        </div>
-        <div class="island-expanded-content">
-          <div class="island-avatar">
-            <img src="assets/brian-avatar.jpg" alt="Brian Lang" class="avatar-img">
-          </div>
-          <div class="island-meta">
-            <div class="island-headline">Brian Lang • Available for Advisory</div>
-          </div>
-          <a href="mailto:brian.lang@robustcomputing.com" class="island-action-btn">Contact</a>
-        </div>
-      </div>
-
-      <div class="status-right">
-        <!-- Signal Indicator -->
-        <span class="status-icon" title="5G Full Signal">
-          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
-            <rect x="0" y="8.5" width="3" height="3.5" rx="0.8"/>
-            <rect x="4.8" y="6" width="3" height="6" rx="0.8"/>
-            <rect x="9.6" y="3.5" width="3" height="8.5" rx="0.8"/>
-            <rect x="14.4" y="0.5" width="3" height="11.5" rx="0.8"/>
-          </svg>
-        </span>
-        <span class="status-5g">5G</span>
-        <!-- Battery Icon -->
-        <span class="status-battery" title="Battery 100%">
-          <span class="battery-shell">
-            <span class="battery-level"></span>
-          </span>
-          <span class="battery-tip"></span>
-        </span>
-      </div>
-    </header>
-
-    <!-- SpringBoard (Homescreen) -->
-    <main class="ios-springboard" id="springboard">
-
-      <!-- Widget Row: Profile Header + Quick Metrics -->
-      <section class="widget-row" aria-label="Interactive Widgets">
-        <!-- 2x2 Large Card Widget: Architect Identity -->
-        <div class="ios-widget widget-hero" data-launch="app-terminal" tabindex="0" role="button" aria-label="View Terminal Profile">
-          <div class="widget-top-bar">
-            <div class="widget-avatar-group">
-              <div class="hero-avatar">
-                <img src="assets/brian-avatar.jpg" alt="Brian Lang" class="avatar-img">
-              </div>
-              <div>
-                <h1 class="hero-name">Brian Lang</h1>
-              </div>
-            </div>
-            <span class="widget-launch-hint">Open ↗</span>
-          </div>
-          <p class="hero-summary">
-            Specializing in technical leadership and solution engineering for large scale system transformations and enterprise integrations.
-          </p>
-          <div class="hero-footer">
-            <span class="hero-chip">📍 Kansas City Area & Remote</span>
-            <span class="hero-uptime"><span class="green-dot"></span> 100% Availability</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- App Grid 4-Column Layout -->
-      <section class="app-grid" aria-label="Applications">
-        <!-- App 1: Terminal Profile -->
-        <div class="app-icon-item" data-launch="app-terminal" tabindex="0" role="button" aria-label="Open Terminal App">
-          <div class="icon-squircle icon-terminal">
-            <span class="terminal-prompt-glyph">&gt;_</span>
-          </div>
-          <span class="icon-label">Terminal</span>
-        </div>
-
-        <!-- App 2: Resume / Vitae (Disabled) -->
-        <div class="app-icon-item is-disabled" aria-disabled="true" role="button" aria-label="Resume / CV App (Disabled)">
-          <div class="icon-squircle icon-resume">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-          </div>
-          <span class="icon-label">Resume</span>
-        </div>
-
-
-        <!-- App 4: Stack & Skills (Disabled) -->
-        <div class="app-icon-item is-disabled" aria-disabled="true" role="button" aria-label="Tech Stack App (Disabled)">
-          <div class="icon-squircle icon-skills">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </div>
-          <span class="icon-label">Tech Stack</span>
-        </div>
-
-        <!-- App 5: Career Experience (Disabled) -->
-        <div class="app-icon-item is-disabled" aria-disabled="true" role="button" aria-label="Experience Timeline App (Disabled)">
-          <div class="icon-squircle icon-experience">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-            </svg>
-          </div>
-          <span class="icon-label">Career</span>
-        </div>
-
-        <!-- App 6: Contact & Connect -->
-        <div class="app-icon-item" data-launch="app-contact" tabindex="0" role="button" aria-label="Open Contacts App">
-          <div class="icon-squircle icon-contact">
-            <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
-              <!-- Address book tab tabs on right -->
-              <path d="M25 9H27M25 15H27M25 21H27" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Main White ID Silhouette Card -->
-              <circle cx="14" cy="11.5" r="4.2" fill="#FFFFFF"/>
-              <path d="M6 24C6 19.5 9.5 17.5 14 17.5C18.5 17.5 22 19.5 22 24" fill="#FFFFFF"/>
-            </svg>
-          </div>
-          <span class="icon-label">Contacts</span>
-        </div>
-
-        <!-- App 7: Download Contact Card -->
-        <a href="assets/Brian_Lang.vcf" download="Brian_Lang.vcf" class="app-icon-item external-link" aria-label="Download Brian's Contact Card (vCard)">
-          <div class="icon-squircle icon-vcard">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-              <circle cx="9" cy="10" r="2.5"></circle>
-              <path d="M15 8h3M15 12h3M6 16c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5"></path>
-            </svg>
-          </div>
-          <span class="icon-label">Contact Card</span>
-        </a>
-
-        <!-- App 8: GitHub / Code -->
-        <a href="https://github.com/flying-wedge" target="_blank" rel="noopener noreferrer" class="app-icon-item external-link" aria-label="Open Brian's GitHub">
-          <div class="icon-squircle icon-github">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-          </div>
-          <span class="icon-label">GitHub ↗</span>
-        </a>
-
-        <!-- App 9: LinkedIn -->
-        <a href="https://www.linkedin.com/in/brian-lang-4b99282/" target="_blank" rel="noopener noreferrer" class="app-icon-item external-link" aria-label="Open Brian's LinkedIn Profile">
-          <div class="icon-squircle icon-linkedin">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-            </svg>
-          </div>
-          <span class="icon-label">LinkedIn ↗</span>
-        </a>
-      </section>
-
-      <!-- Spotlight Search Bar Trigger -->
-      <div class="spotlight-bar" id="spotlight-trigger" tabindex="0" role="button" aria-label="Search Brian's Contact Details">
-        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  <!-- GNOME Top Bar -->
+  <header class="gnome-topbar" aria-label="GNOME Top Bar">
+    <div class="topbar-left">
+      <button class="topbar-btn" id="activities-btn" type="button" aria-expanded="false" aria-controls="activities-menu">
+        <!-- Fedora Logo Icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2v-2.2C10 7.57 11.57 6 14 6c1.1 0 2 .9 2 2v1h-2v-.5c0-.28-.22-.5-.5-.5-.55 0-1 .45-1 1V12h3l-.5 3H12.5v6.95c4.76-.48 8.5-4.5 8.5-9.45C21 6.48 17.52 2 12 2z"/>
         </svg>
-        <span>Search</span>
-      </div>
-
-    </main>
-
-    <!-- Bottom Dock Bar -->
-    <nav class="ios-dock-container" aria-label="Dock">
-      <div class="ios-dock">
-        <!-- Dock 0: Phone -->
-        <a href="tel:+17855503966" class="dock-item" aria-label="Call Brian Lang (+1 785-550-3966)">
-          <div class="dock-squircle dock-phone">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"/>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Dock 1: Gmail -->
-        <a href="mailto:brian.lang@robustcomputing.com" class="dock-item" aria-label="Send Email to Brian Lang (Gmail)">
-          <div class="dock-squircle dock-gmail" style="background: #000000; border: 1px solid rgba(255, 255, 255, 0.16);">
-            <svg width="34" height="34" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-              <path d="M34.9 448h81.5V250.2L0 163v250.2C0 432.5 15.7 448 34.9 448" fill="#4285F4"/>
-              <path d="M395.6 448h81.5c19.3 0 34.9-15.7 34.9-34.9V163l-116.4 87.3" fill="#34A853"/>
-              <path d="M395.6 99v151.3L512 163v-46.5c0-43.2-49.3-67.8-83.8-41.9" fill="#FBBC04"/>
-              <path d="M116.4 250.2V99L256 203.7 395.6 99v151.3L256 355" fill="#EA4335"/>
-              <path d="M0 116.4V163l116.4 87.3V99L83.8 74.5C49.2 48.6 0 73.2 0 116.4" fill="#C5221F"/>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Dock 3: Resume (Disabled) -->
-        <div class="dock-item is-disabled" aria-disabled="true" role="button" aria-label="Resume App (Disabled)">
-          <div class="dock-squircle dock-resume">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Dock 4: Settings -->
-        <div class="dock-item" data-launch="app-settings" tabindex="0" role="button" aria-label="Launch Settings App">
-          <div class="dock-squircle dock-settings">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <!-- iOS Home Indicator Pill -->
-    <div class="ios-home-indicator-zone" id="home-indicator" role="button" aria-label="Return to SpringBoard" tabindex="0">
-      <div class="indicator-pill"></div>
+        <span>Activities</span>
+      </button>
     </div>
 
-    <!-- ================= MODAL APP SHEETS ================= -->
-    <div class="app-sheets-viewport" id="sheets-viewport">
+    <div class="topbar-clock" id="topbar-clock">Dec 11  08:19</div>
 
-      <!-- 1. TERMINAL PROFILE SHEET -->
-      <section class="ios-sheet" id="app-terminal" role="dialog" aria-labelledby="title-terminal" aria-modal="true">
-        <header class="sheet-navbar">
-          <button class="sheet-btn-left" data-dismiss aria-label="Close Terminal">Done</button>
-          <h2 class="sheet-title" id="title-terminal">Terminal Profile</h2>
-        </header>
-        
-        <div class="sheet-content">
-          <div class="terminal-shell">
-            <div class="terminal-topbar">
-              <span class="term-dot red"></span>
-              <span class="term-dot yellow"></span>
-              <span class="term-dot green"></span>
-              <span class="term-path">brian@cloud-fabric:~ (zsh)</span>
-            </div>
-            <div class="terminal-console">
-              <p class="t-line"><span class="t-prompt">brian@workstation</span>:<span class="t-dir">~</span>$ whoami</p>
-              <div class="t-response">
-                <span class="t-key">Name:</span> <span class="t-val">Brian Lang</span><br>
-                <span class="t-key">Role:</span> <span class="t-val">Technical Software Architect</span><br>
-                <span class="t-key">Domains:</span> <span class="t-val">Financial Services / Insurance • Large Scale System Transformations • Enterprise Integrations</span><br>
-                <span class="t-key">Location:</span> <span class="t-val">Kansas City Area / Remote</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="sheet-action-cta">
-            <button class="ios-btn-primary" data-launch="app-contact">Contact Brian</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. RESUME / CV SHEET -->
-      <section class="ios-sheet" id="app-resume" role="dialog" aria-labelledby="title-resume" aria-modal="true">
-        <header class="sheet-navbar">
-          <button class="sheet-btn-left" data-dismiss aria-label="Close Resume">Done</button>
-          <h2 class="sheet-title" id="title-resume">Curriculum Vitae</h2>
-          <button class="sheet-btn-right" onclick="window.print()" aria-label="Print Resume">Print</button>
-        </header>
-
-        <div class="sheet-content">
-          <div class="cv-card">
-            <header class="cv-header">
-              <h1 class="cv-name">BRIAN LANG</h1>
-              <div class="cv-role">TECHNICAL SOFTWARE ARCHITECT</div>
-              <div class="cv-meta">
-                <span>Email: <a href="mailto:brian.lang@robustcomputing.com">brian.lang@robustcomputing.com</a></span>
-                <span>Web: brianlang.dev</span>
-                <span>GitHub: <a href="https://github.com/flying-wedge" target="_blank" rel="noopener noreferrer">github.com/flying-wedge</a></span>
-                <span>Location: Kansas City Area / Remote</span>
-              </div>
-            </header>
-
-            <section class="cv-section">
-              <h3 class="cv-section-title">EXECUTIVE SUMMARY</h3>
-              <p class="cv-text">
-                Accomplished Technical Software Architect specializing in large scale system transformations, complex enterprise integrations,
-                resilient multi-region cloud platforms, and event-driven topologies. Proven record leading complex systems design,
-                optimizing query latencies, and ensuring 99.99% system availability SLAs across high-throughput platforms.
-              </p>
-            </section>
-
-            <section class="cv-section">
-              <h3 class="cv-section-title">CORE COMPETENCIES</h3>
-              <div class="cv-skills-grid">
-                <div><strong>Architecture &amp; Strategy:</strong> Large Scale System Transformations, Enterprise Integrations, Fault Domain Isolation</div>
-                <div><strong>Languages:</strong> Go (Golang), TypeScript, Python, Rust, SQL</div>
-                <div><strong>Infrastructure:</strong> AWS, Google Cloud Platform (GCP), Kubernetes, Docker, Terraform, Helm</div>
-                <div><strong>Data & Streaming:</strong> Apache Kafka, Redis Clusters, PostgreSQL, gRPC, GraphQL, Envoy</div>
-              </div>
-            </section>
-
-            <section class="cv-section">
-              <h3 class="cv-section-title">PROFESSIONAL EXPERIENCE</h3>
-              
-              <article class="cv-job">
-                <div class="cv-job-header">
-                  <strong>Apex Cloud Systems — Staff Technical Architect</strong>
-                  <span class="cv-date">2023 – Present</span>
-                </div>
-                <ul class="cv-bullets">
-                  <li>Designed multi-region streaming platform processing 15M+ operations daily with 99.99% uptime guarantee.</li>
-                  <li>Architected cross-cloud consensus and automated failover pipelines spanning AWS us-east-1 and GCP europe-west3.</li>
-                  <li>Reduced egress bandwidth and infrastructure costs by 30% through protocol buffer batching and cache topologies.</li>
-                </ul>
-              </article>
-
-              <article class="cv-job">
-                <div class="cv-job-header">
-                  <strong>DataSphere Analytics — Principal Systems Architect</strong>
-                  <span class="cv-date">2020 – 2023</span>
-                </div>
-                <ul class="cv-bullets">
-                  <li>Built telemetry and real-time analytical query federation engine serving 12,000+ enterprise users.</li>
-                  <li>Engineered distributed Redis memory-caching layer slashing p99 analytical queries by 45%.</li>
-                </ul>
-              </article>
-
-              <article class="cv-job">
-                <div class="cv-job-header">
-                  <strong>Vanguard Tech Labs — Senior Software Engineer</strong>
-                  <span class="cv-date">2018 – 2020</span>
-                </div>
-                <ul class="cv-bullets">
-                  <li>Engineered core microservices in Go & Python, integrated Kafka consumers, and instituted comprehensive integration suites.</li>
-                </ul>
-              </article>
-            </section>
-
-            <section class="cv-section">
-              <h3 class="cv-section-title">EDUCATION & CERTIFICATIONS</h3>
-              <div class="cv-job-header">
-                <strong>University of California, Berkeley — B.S. in Computer Science</strong>
-                <span class="cv-date">Magna Cum Laude</span>
-              </div>
-              <p class="cv-text cv-certs">
-                • AWS Certified Solutions Architect – Professional (SAP-C02)<br>
-                • Certified Kubernetes Administrator (CKA)
-              </p>
-            </section>
-          </div>
-
-          <div class="sheet-action-cta">
-            <a href="assets/resume-placeholder.html" download="Brian_Lang_Resume.html" class="ios-btn-primary">Download Resume (HTML/PDF)</a>
-            <a href="assets/resume-placeholder.html" target="_blank" class="ios-btn-secondary">Open Standalone Document ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. TECH STACK & SKILLS SHEET -->
-      <section class="ios-sheet" id="app-skills" role="dialog" aria-labelledby="title-skills" aria-modal="true">
-        <header class="sheet-navbar">
-          <button class="sheet-btn-left" data-dismiss aria-label="Close Tech Stack">Done</button>
-          <h2 class="sheet-title" id="title-skills">Tech Stack</h2>
-          <button class="sheet-btn-right" data-launch="app-terminal" aria-label="Open Terminal">Terminal</button>
-        </header>
-
-        <div class="sheet-content">
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">CORE PROGRAMMING LANGUAGES</h4>
-            <div class="ios-table-view">
-              <div class="table-row">
-                <div class="row-icon cyan">Go</div>
-                <div class="row-main">
-                  <div class="row-title">Go (Golang)</div>
-                  <div class="row-subtitle">High-throughput microservices, concurrency routines</div>
-                </div>
-                <span class="ios-badge primary">Primary</span>
-              </div>
-              <div class="table-row">
-                <div class="row-icon blue">TS</div>
-                <div class="row-main">
-                  <div class="row-title">TypeScript / Node.js</div>
-                  <div class="row-subtitle">GraphQL gateways, APIs, developer platforms</div>
-                </div>
-                <span class="ios-badge">Production</span>
-              </div>
-              <div class="table-row">
-                <div class="row-icon green">Py</div>
-                <div class="row-main">
-                  <div class="row-title">Python</div>
-                  <div class="row-subtitle">Automation pipelines, telemetry, data tooling</div>
-                </div>
-                <span class="ios-badge">Proficient</span>
-              </div>
-              <div class="table-row">
-                <div class="row-icon orange">Rs</div>
-                <div class="row-main">
-                  <div class="row-title">Rust</div>
-                  <div class="row-subtitle">Systems utilities, high-performance edge proxies</div>
-                </div>
-                <span class="ios-badge">Systems</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">SYSTEM ARCHITECTURE & INTEGRATION</h4>
-            <div class="ios-table-view">
-              <div class="table-row">
-                <div class="row-icon purple">🏛️</div>
-                <div class="row-main">
-                  <div class="row-title">System Architecture</div>
-                  <div class="row-subtitle">High availability, cell architectures, fault domain containment</div>
-                </div>
-              </div>
-              <div class="table-row">
-                <div class="row-icon red">⚡</div>
-                <div class="row-main">
-                  <div class="row-title">Apache Kafka & Event Fabrics</div>
-                  <div class="row-subtitle">Event streaming, log retention, consumer groups</div>
-                </div>
-              </div>
-              <div class="table-row">
-                <div class="row-icon blue">💾</div>
-                <div class="row-main">
-                  <div class="row-title">Redis & PostgreSQL</div>
-                  <div class="row-subtitle">Distributed caching, cluster replication, relational data</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">CLOUD & INFRASTRUCTURE</h4>
-            <div class="ios-table-view">
-              <div class="table-row">
-                <div class="row-icon orange">☁️</div>
-                <div class="row-main">
-                  <div class="row-title">AWS & Google Cloud (GCP)</div>
-                  <div class="row-subtitle">Multi-region VPCs, IAM zero-trust, Cloud Native</div>
-                </div>
-              </div>
-              <div class="table-row">
-                <div class="row-icon blue">☸️</div>
-                <div class="row-main">
-                  <div class="row-title">Kubernetes & Containers</div>
-                  <div class="row-subtitle">Cluster scheduling, Envoy service mesh, Docker</div>
-                </div>
-              </div>
-              <div class="table-row">
-                <div class="row-icon purple">🛠️</div>
-                <div class="row-main">
-                  <div class="row-title">Terraform & CI/CD</div>
-                  <div class="row-subtitle">Declarative IaC, GitHub Actions, automated tests</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">AI & DEVELOPER TOOLING</h4>
-            <div class="ios-table-view">
-              <div class="table-row">
-                <div class="row-icon purple">🚀</div>
-                <div class="row-main">
-                  <div class="row-title">Google Antigravity</div>
-                  <div class="row-subtitle">Advanced autonomous agentic workflows & pair programming</div>
-                </div>
-                <span class="ios-badge primary">Agentic</span>
-              </div>
-              <div class="table-row">
-                <div class="row-icon blue">✨</div>
-                <div class="row-main">
-                  <div class="row-title">Google 3.8 Flash</div>
-                  <div class="row-subtitle">High-speed reasoning, multimodal inference & code generation</div>
-                </div>
-                <span class="ios-badge">LLM</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. CAREER EXPERIENCE SHEET -->
-      <section class="ios-sheet" id="app-experience" role="dialog" aria-labelledby="title-experience" aria-modal="true">
-        <header class="sheet-navbar">
-          <button class="sheet-btn-left" data-dismiss aria-label="Close Career Timeline">Done</button>
-          <h2 class="sheet-title" id="title-experience">Career Timeline</h2>
-        </header>
-
-        <div class="sheet-content">
-          <div class="timeline-container">
-            <div class="timeline-entry">
-              <div class="timeline-year">2023 — PRESENT</div>
-              <div class="timeline-card">
-                <div class="timeline-company-row">
-                  <div class="company-badge apex">APEX</div>
-                  <div>
-                    <h3 class="company-role">Staff Technical Architect</h3>
-                    <div class="company-name">Apex Cloud Systems</div>
-                  </div>
-                </div>
-                <p class="timeline-text">
-                  Directing multi-region streaming and distributed cloud platform ingesting 15M+ daily transactions. Reduced global network overhead by 30% and mentored 8 senior engineers.
-                </p>
-                <div class="timeline-pills">
-                  <span>Go</span><span>Kafka</span><span>AWS</span><span>K8s</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-entry">
-              <div class="timeline-year">2020 — 2023</div>
-              <div class="timeline-card">
-                <div class="timeline-company-row">
-                  <div class="company-badge data">DATA</div>
-                  <div>
-                    <h3 class="company-role">Principal Systems Architect</h3>
-                    <div class="company-name">DataSphere Analytics</div>
-                  </div>
-                </div>
-                <p class="timeline-text">
-                  Spearheaded telemetry gateway serving 12,000+ enterprise analysts. Optimized Redis caching fabric and established 99.99% multi-region uptime benchmark.
-                </p>
-                <div class="timeline-pills">
-                  <span>TypeScript</span><span>Redis</span><span>PostgreSQL</span><span>GraphQL</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-entry">
-              <div class="timeline-year">2018 — 2020</div>
-              <div class="timeline-card">
-                <div class="timeline-company-row">
-                  <div class="company-badge vtl">VTL</div>
-                  <div>
-                    <h3 class="company-role">Senior Software Engineer</h3>
-                    <div class="company-name">Vanguard Tech Labs</div>
-                  </div>
-                </div>
-                <p class="timeline-text">
-                  Implemented foundational gRPC microservices, automated deployment pipelines, and established 92% automated integration testing coverage.
-                </p>
-                <div class="timeline-pills">
-                  <span>Python</span><span>Go</span><span>Docker</span><span>CI/CD</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. CONTACT SHEET -->
-      <section class="ios-sheet" id="app-contact" role="dialog" aria-labelledby="title-contact" aria-modal="true">
-        <header class="sheet-navbar">
-          <button class="sheet-btn-left" data-dismiss aria-label="Close Contact">Done</button>
-          <h2 class="sheet-title" id="title-contact">Contact Brian</h2>
-          <button class="sheet-btn-right" data-launch="app-terminal" aria-label="Open Terminal">Terminal</button>
-        </header>
-
-        <div class="sheet-content">
-          <div class="contact-header-card">
-            <div class="contact-large-avatar">
-              <img src="assets/brian-avatar.jpg" alt="Brian Lang" class="avatar-img">
-            </div>
-            <h3 class="contact-name">Brian Lang</h3>
-            <div class="contact-title-pill">Technical Software Architect</div>
-
-            <div class="contact-quick-actions">
-              <a href="assets/Brian_Lang.vcf" download="Brian_Lang.vcf" class="action-circle-btn" id="download-vcard-btn" aria-label="Download vCard">
-                <span class="action-icon">🪪</span>
-                <span class="action-text" id="vcard-btn-text">vcard</span>
-              </a>
-              <a href="tel:+17855503966" class="action-circle-btn">
-                <span class="action-icon">📞</span>
-                <span class="action-text">call</span>
-              </a>
-              <a href="sms:+17855503966" class="action-circle-btn">
-                <span class="action-icon">💬</span>
-                <span class="action-text">message</span>
-              </a>
-              <a href="https://wa.me/flyingwedge05" target="_blank" rel="noopener noreferrer" class="action-circle-btn">
-                <span class="action-icon">🟢</span>
-                <span class="action-text">whatsapp</span>
-              </a>
-              <a href="https://t.me/flyingwedge72" target="_blank" rel="noopener noreferrer" class="action-circle-btn" aria-label="Telegram Profile">
-                <span class="action-icon">✈️</span>
-                <span class="action-text">telegram</span>
-              </a>
-              <a href="mailto:brian.lang@robustcomputing.com" class="action-circle-btn">
-                <span class="action-icon">✉️</span>
-                <span class="action-text">mail</span>
-              </a>
-              <a href="https://www.linkedin.com/in/brian-lang-4b99282/" target="_blank" rel="noopener noreferrer" class="action-circle-btn" aria-label="LinkedIn Profile">
-                <span class="action-icon">💼</span>
-                <span class="action-text">linkedin</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">COMMUNICATION</h4>
-            <div class="ios-table-view">
-              <a href="assets/Brian_Lang.vcf" download="Brian_Lang.vcf" class="table-row link-row" id="download-vcard-row">
-                <div class="row-icon purple">🪪</div>
-                <div class="row-main">
-                  <div class="row-title">Download Contact Card</div>
-                  <div class="row-subtitle">Add Brian Lang to Apple / Google Contacts (.vcf)</div>
-                </div>
-                <span class="row-arrow">↓</span>
-              </a>
-              <a href="tel:+17855503966" class="table-row link-row">
-                <div class="row-icon green">📞</div>
-                <div class="row-main">
-                  <div class="row-title">Phone</div>
-                  <div class="row-subtitle">+1 (785) 550-3966</div>
-                </div>
-                <span class="row-arrow">↗</span>
-              </a>
-              <a href="sms:+17855503966" class="table-row link-row">
-                <div class="row-icon green">💬</div>
-                <div class="row-main">
-                  <div class="row-title">SMS / iMessage</div>
-                  <div class="row-subtitle">+1 (785) 550-3966</div>
-                </div>
-                <span class="row-arrow">↗</span>
-              </a>
-              <a href="https://wa.me/flyingwedge05" target="_blank" rel="noopener noreferrer" class="table-row link-row">
-                <div class="row-icon whatsapp">🟢</div>
-                <div class="row-main">
-                  <div class="row-title">WhatsApp</div>
-                  <div class="row-subtitle">@flyingwedge05</div>
-                </div>
-                <span class="row-arrow">↗</span>
-              </a>
-              <a href="https://t.me/flyingwedge72" target="_blank" rel="noopener noreferrer" class="table-row link-row">
-                <div class="row-icon telegram">✈️</div>
-                <div class="row-main">
-                  <div class="row-title">Telegram</div>
-                  <div class="row-subtitle">@flyingwedge72</div>
-                </div>
-                <span class="row-arrow">↗</span>
-              </a>
-              <a href="mailto:brian.lang@robustcomputing.com" class="table-row link-row">
-                <div class="row-icon blue">📧</div>
-                <div class="row-main">
-                  <div class="row-title">Email</div>
-                  <div class="row-subtitle">brian.lang@robustcomputing.com</div>
-                </div>
-                <span class="row-arrow">↗</span>
-              </a>
-              <a href="https://www.linkedin.com/in/brian-lang-4b99282/" target="_blank" rel="noopener noreferrer" class="table-row link-row">
-                <div class="row-icon linkedin">💼</div>
-                <div class="row-main">
-                  <div class="row-title">LinkedIn</div>
-                  <div class="row-subtitle">linkedin.com/in/brian-lang-4b99282</div>
-                </div>
-                <span class="row-arrow">↗</span>
-              </a>
-              <div class="table-row">
-                <div class="row-icon green">📍</div>
-                <div class="row-main">
-                  <div class="row-title">Primary Region</div>
-                  <div class="row-subtitle">Kansas City Area (CST / UTC-6) • Remote</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. SETTINGS SHEET -->
-      <section class="ios-sheet" id="app-settings" role="dialog" aria-labelledby="title-settings" aria-modal="true">
-        <header class="sheet-navbar">
-          <button class="sheet-btn-left" data-dismiss aria-label="Close Settings">Done</button>
-          <h2 class="sheet-title" id="title-settings">Settings</h2>
-          <button class="sheet-btn-right" data-launch="app-terminal" aria-label="Open Terminal">Terminal</button>
-        </header>
-
-        <div class="sheet-content">
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">THEME & APPEARANCE</h4>
-            <div class="ios-table-view">
-              <div class="table-row">
-                <div class="row-icon orange">☀️</div>
-                <div class="row-main">
-                  <div class="row-title">Light Mode</div>
-                  <div class="row-subtitle">Switch to crisp iOS 18 Light Appearance</div>
-                </div>
-                <button class="ios-pill-toggle" id="toggle-light-mode">Off</button>
-              </div>
-              <div class="table-row">
-                <div class="row-icon blue">🎨</div>
-                <div class="row-main">
-                  <div class="row-title">Aurora Ambient Glow</div>
-                  <div class="row-subtitle">Authentic dynamic depth wallpaper</div>
-                </div>
-                <button class="ios-pill-toggle active" id="toggle-aurora">On</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">ABOUT THIS PORTFOLIO</h4>
-            <div class="ios-table-view">
-              <div class="table-row">
-                <div class="row-icon green">📱</div>
-                <div class="row-main">
-                  <div class="row-title">System Version</div>
-                  <div class="row-subtitle">iOS 18 Dark Mode Edition</div>
-                </div>
-                <span class="row-info">v2.0</span>
-              </div>
-              <div class="table-row">
-                <div class="row-icon cyan">⚡</div>
-                <div class="row-main">
-                  <div class="row-title">Architecture</div>
-                  <div class="row-subtitle">Zero-dependency vanilla HTML5/CSS3/ES6+</div>
-                </div>
-                <span class="row-info">Native</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="ios-group-container">
-            <h4 class="ios-group-heading">TOOLING</h4>
-            <div class="ios-table-view">
-              <div class="table-row">
-                <div class="row-icon purple">🚀</div>
-                <div class="row-main">
-                  <div class="row-title">Google Antigravity</div>
-                  <div class="row-subtitle">Advanced autonomous agentic workflows & pair programming</div>
-                </div>
-                <span class="ios-badge primary">Agentic</span>
-              </div>
-              <div class="table-row">
-                <div class="row-icon blue">✨</div>
-                <div class="row-main">
-                  <div class="row-title">Google 3.8 Flash</div>
-                  <div class="row-subtitle">High-speed reasoning, multimodal inference & code generation</div>
-                </div>
-                <span class="ios-badge">LLM</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+    <div class="topbar-right">
+      <span class="topbar-status"><span class="status-dot"></span>Available</span>
+      <button class="topbar-btn" id="panel-theme-btn" type="button" title="Toggle Dark/Light Theme">Dark</button>
     </div>
+  </header>
 
-    <!-- Spotlight Search Overlay Modal -->
-    <div class="spotlight-overlay" id="spotlight-modal" role="dialog" aria-label="Spotlight Search" aria-hidden="true">
-      <div class="spotlight-card">
-        <div class="spotlight-input-row">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="spotlight-input" placeholder="Search phone, email, vCard, LinkedIn..." autocomplete="off" spellcheck="false">
-          <button class="spotlight-cancel" id="spotlight-close">Cancel</button>
-        </div>
-        <div class="spotlight-results" id="spotlight-results">
-          <!-- Populated dynamically by script.js -->
-        </div>
-      </div>
+  <!-- GNOME Activities Launcher -->
+  <div class="activities-menu" id="activities-menu" role="menu" aria-label="Activities Launcher">
+    <input type="text" class="activities-search" id="activities-search" placeholder="Type to search..." aria-label="Search applications">
+    <div class="activities-list">
+      <button class="activities-item" data-launch="app-terminal" type="button">Terminal</button>
+      <button class="activities-item" data-launch="app-resume" type="button">Resume</button>
+      <button class="activities-item" data-launch="app-skills" type="button">Skills &amp; Capabilities</button>
+      <button class="activities-item" data-launch="app-experience" type="button">Experience</button>
+      <button class="activities-item" data-launch="app-contact" type="button">Contact</button>
+      <button class="activities-item" data-launch="app-settings" type="button">Settings</button>
     </div>
-
   </div>
 
-  <script src="script.js"></script>
+  <!-- Fedora Workstation Workspace -->
+  <main class="fedora-workspace" aria-label="Fedora Workstation">
+    <section class="profile-card" aria-label="Brian Lang Profile">
+      <div class="profile-header">
+        <img src="assets/brian-avatar.jpg" alt="Brian Lang" class="profile-avatar">
+        <div>
+          <h1 class="profile-name">Brian Lang</h1>
+          <div class="profile-role">Technical Software Architect</div>
+        </div>
+      </div>
+      <p class="profile-bio">
+        Specializing in Financial Services / Insurance, Large Scale System Transformations, and Enterprise Integrations.
+      </p>
+      <div class="profile-meta">
+        <div class="meta-box">
+          <div class="meta-label">Location</div>
+          <div class="meta-value">Kansas City, US</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Status</div>
+          <div class="meta-value" style="color: var(--adwaita-green);">Available for Advisory</div>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button class="btn btn-fedora" data-launch="app-contact" type="button">Contact Me</button>
+        <button class="btn" data-launch="app-resume" type="button">View Resume</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- GNOME Dash / Dock (Bottom) -->
+  <nav class="dash-container" aria-label="Fedora Dash">
+    <div class="gnome-dash">
+      <button class="dash-item" data-launch="app-terminal" type="button" title="Terminal" aria-label="Terminal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 15 10 12 7 9"/><line x1="12" y1="15" x2="16" y2="15"/></svg>
+      </button>
+      <button class="dash-item" data-launch="app-resume" type="button" title="Resume" aria-label="Resume">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </button>
+      <button class="dash-item" data-launch="app-skills" type="button" title="Skills" aria-label="Skills">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </button>
+      <button class="dash-item" data-launch="app-experience" type="button" title="Experience" aria-label="Experience">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </button>
+      <button class="dash-item" data-launch="app-contact" type="button" title="Contact" aria-label="Contact">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </button>
+      <button class="dash-item" data-launch="app-settings" type="button" title="Settings" aria-label="Settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       ADWAITA DARK WINDOWS
+       ===================================================================== -->
+
+  <!-- Terminal Window -->
+  <section class="adwaita-window" id="app-terminal" role="dialog" aria-labelledby="title-terminal" aria-modal="true">
+    <div class="window-headerbar">
+      <div></div>
+      <div class="window-title" id="title-terminal">Terminal — brian@fedora</div>
+      <button class="window-close-btn" data-dismiss aria-label="Close Terminal" type="button">&times;</button>
+    </div>
+    <div class="window-body">
+      <div class="terminal-box">
+        <div class="terminal-line"><span class="terminal-prompt">brian@fedora:~$</span> whoami</div>
+        <div class="terminal-output">Brian Lang — Technical Software Architect &amp; Solution Engineer</div>
+        <div class="terminal-line"><span class="terminal-prompt">brian@fedora:~$</span> cat focus.txt</div>
+        <div class="terminal-output">• Financial Services &amp; Insurance Systems
+• Large Scale System Transformations
+• Enterprise Integrations &amp; Cloud Infrastructure</div>
+        <div class="terminal-line"><span class="terminal-prompt">brian@fedora:~$</span> neofetch --short</div>
+        <div class="terminal-output">OS: Fedora Workstation (GNOME Adwaita Dark)
+Location: Kansas City, MO
+Organization: Robust Computing
+Availability: Open for Advisory &amp; Architecture</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Window -->
+  <section class="adwaita-window" id="app-resume" role="dialog" aria-labelledby="title-resume" aria-modal="true">
+    <div class="window-headerbar">
+      <div></div>
+      <div class="window-title" id="title-resume">Resume — Brian Lang</div>
+      <button class="window-close-btn" data-dismiss aria-label="Close Resume" type="button">&times;</button>
+    </div>
+    <div class="window-body">
+      <div class="win-section-title">Executive Summary</div>
+      <div class="win-card">
+        <h3>Brian Lang</h3>
+        <div class="meta">Technical Software Architect • Kansas City, US</div>
+        <p>Seasoned Technical Software Architect with deep expertise in enterprise integrations, large-scale system transformations, and mission-critical financial services and insurance platforms.</p>
+      </div>
+
+      <div class="win-section-title">Documents</div>
+      <div class="win-card" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="assets/resume-placeholder.html" target="_blank" rel="noopener" class="btn btn-fedora">Open Full Resume</a>
+        <a href="assets/Brian_Lang.vcf" download class="btn">Download vCard (.vcf)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Window -->
+  <section class="adwaita-window" id="app-skills" role="dialog" aria-labelledby="title-skills" aria-modal="true">
+    <div class="window-headerbar">
+      <div></div>
+      <div class="window-title" id="title-skills">Skills &amp; Capabilities</div>
+      <button class="window-close-btn" data-dismiss aria-label="Close Skills" type="button">&times;</button>
+    </div>
+    <div class="window-body">
+      <div class="win-section-title">Architecture &amp; Leadership</div>
+      <div class="win-card">
+        <h3>Enterprise &amp; Solution Architecture</h3>
+        <div class="tag-list">
+          <span class="tag">System Transformations</span>
+          <span class="tag">Enterprise Integrations</span>
+          <span class="tag">Financial Services</span>
+          <span class="tag">Insurance Platforms</span>
+          <span class="tag">Technical Leadership</span>
+        </div>
+      </div>
+
+      <div class="win-section-title">Engineering &amp; Infrastructure</div>
+      <div class="win-card">
+        <h3>Cloud, APIs &amp; Distributed Systems</h3>
+        <div class="tag-list">
+          <span class="tag">Cloud Infrastructure</span>
+          <span class="tag">Event-Driven Architecture</span>
+          <span class="tag">API Design</span>
+          <span class="tag">Linux / DevOps</span>
+          <span class="tag">High Availability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Window -->
+  <section class="adwaita-window" id="app-experience" role="dialog" aria-labelledby="title-experience" aria-modal="true">
+    <div class="window-headerbar">
+      <div></div>
+      <div class="window-title" id="title-experience">Experience</div>
+      <button class="window-close-btn" data-dismiss aria-label="Close Experience" type="button">&times;</button>
+    </div>
+    <div class="window-body">
+      <div class="win-section-title">Core Focus</div>
+      <div class="win-card">
+        <h3>Technical Software Architect</h3>
+        <div class="meta">Robust Computing • Financial Services &amp; Insurance</div>
+        <ul>
+          <li>Leading large-scale system transformations and legacy modernization initiatives.</li>
+          <li>Designing resilient enterprise integration patterns across core insurance and financial platforms.</li>
+          <li>Partnering with executive and engineering stakeholders to deliver scalable cloud-ready solutions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Window -->
+  <section class="adwaita-window" id="app-contact" role="dialog" aria-labelledby="title-contact" aria-modal="true">
+    <div class="window-headerbar">
+      <div></div>
+      <div class="window-title" id="title-contact">Contact — Brian Lang</div>
+      <button class="window-close-btn" data-dismiss aria-label="Close Contact" type="button">&times;</button>
+    </div>
+    <div class="window-body">
+      <div class="win-section-title">Direct Channels</div>
+      <div class="win-card">
+        <p><strong>Email:</strong> <a href="mailto:brian.lang@robustcomputing.com" style="color:var(--fedora-blue);">brian.lang@robustcomputing.com</a></p>
+        <p style="margin-top:6px;"><strong>Phone:</strong> <a href="tel:+17855503966" style="color:var(--fedora-blue);">+1 (785) 550-3966</a></p>
+        <p style="margin-top:6px;"><strong>Location:</strong> Kansas City, US</p>
+      </div>
+
+      <div class="win-section-title">Social &amp; Profiles</div>
+      <div class="win-card" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="https://www.linkedin.com/in/brian-lang-4b99282/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        <a href="https://github.com/flying-wedge" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <a href="https://t.me/flyingwedge72" target="_blank" rel="noopener" class="btn">Telegram</a>
+        <a href="https://wa.me/flyingwedge05" target="_blank" rel="noopener" class="btn">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings Window -->
+  <section class="adwaita-window" id="app-settings" role="dialog" aria-labelledby="title-settings" aria-modal="true">
+    <div class="window-headerbar">
+      <div></div>
+      <div class="window-title" id="title-settings">Settings</div>
+      <button class="window-close-btn" data-dismiss aria-label="Close Settings" type="button">&times;</button>
+    </div>
+    <div class="window-body">
+      <div class="win-section-title">Appearance</div>
+      <div class="win-card" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h3>Adwaita Dark / Light Style</h3>
+          <p>Switch between Fedora Adwaita Dark and Light appearance.</p>
+        </div>
+        <button class="btn btn-fedora" id="theme-toggle-btn" type="button">Toggle Theme</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js?v=5.0"></script>
 </body>
 </html>
